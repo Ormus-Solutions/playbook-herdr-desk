@@ -4,7 +4,7 @@ A desk for the Herdr desktop app: your open Linear tickets beside every message 
 
 ## What it is
 
-Herdr's desktop app (`herdr-app`) draws its window from a layout, a theme and small JavaScript mods, all plain files in one folder (its home). This playbook is a layout called `desk` and five mods, plus an installer that puts them there. It sits on top of its sibling, `playbook-herdr-ormus-look`, and uses that look's picker, fonts and space tiles. The pattern is a single place that answers "what waits on me": the Desk reads your sources every three minutes and shows two lists side by side. The tape is your open Linear tickets, grouped as **Working now** (a session is open on it), **Half done** (started, no session) and **Rest**. The inbox is every conversation where the last word is not yours. A message that names a ticket shows under that ticket, and so does a session that worked on it. That is why it works: the two lists you check all day are the same work seen from two sides, and the Desk joins them for you.
+Herdr's desktop app (`herdr-app`) draws its window from a layout, a theme and small JavaScript mods, all plain files in one folder (its home). This playbook is a layout called `desk` and five mods, plus an installer that puts them there. It works on Herdr alone. Its sibling, `playbook-herdr-ormus-look`, is optional: when it is installed, the search button opens that look's picker and the chat list gets its space tiles. The pattern is a single place that answers "what waits on me": the Desk reads your sources every three minutes and shows two lists side by side. The tape is your open Linear tickets, grouped as **Working now** (a session is open on it), **Half done** (started, no session) and **Rest**. The inbox is every conversation where the last word is not yours. A message that names a ticket shows under that ticket, and so does a session that worked on it. That is why it works: the two lists you check all day are the same work seen from two sides, and the Desk joins them for you.
 
 What you get:
 
@@ -14,7 +14,7 @@ What you get:
   - **Done**: hides a message until a newer one comes in.
 - **History**: every message someone sent you, WhatsApp groups too, kept 90 days, with search, and the same two actions.
 - **A chat list** (`mods/desk-chats`) as the sidebar: spaces fold open to their tabs, the newest answer is on top, typing dots while an agent works, red when it cannot go on without you. Home stays first, with the count of messages waiting.
-- **Needs you and Overview** (`mods/desk-needs`), the header (`mods/desk-chrome`, with your own name and mark) and the pane header (`mods/desk-pane`), from the Ormus look.
+- **Needs you and Overview** (`mods/desk-needs`), the header (`mods/desk-chrome`, with your own name and mark) and the pane header (`mods/desk-pane`), cloned from the Ormus look. The header brings the layout's fonts, Inter and Cormorant Garamond.
 - **A theme**, `desk-sol`: warm paper and brown ink.
 
 The sources are Linear (one personal API key per workspace), Gmail, WhatsApp through Periskope, and Outlook and Teams through an ms365 MCP server. Each one except Linear is optional: a source your config does not name is never read.
@@ -33,9 +33,9 @@ People who run several agents in the Herdr desktop app, track their work in Line
 |---|---|---|
 | Python | 3.11 or newer | `python3 --version` |
 | git | any recent version | `git --version` |
-| [Herdr](https://herdr.dev) desktop app | 0.1.20 (tested); a newer one works while `herdr-app check` passes on each mod | `herdr-app --version` |
+| [Herdr](https://herdr.dev) desktop app | 0.1.21 (tested in a live window); a newer one works while `herdr-app check` passes on each mod | `herdr-app --version` |
 | herdr-core `hc` | the one that comes with the app | `hc --version` |
-| The Ormus look | installed in the Herdr home first ([playbook-herdr-ormus-look](https://github.com/Ormus-Solutions/playbook-herdr-ormus-look)) | `ls ~/.config/herdr-app/mods/ormus-picker/mod.json` |
+| The Ormus look (optional) | with it, search opens its picker and the chat list gets your space tiles ([playbook-herdr-ormus-look](https://github.com/Ormus-Solutions/playbook-herdr-ormus-look)) | `ls ~/.config/herdr-app/mods/ormus-picker/mod.json` |
 | A Linear personal API key | one per workspace | Linear: Settings, Security & access, Personal API keys |
 | Claude Code | any recent version, signed in; Draft ticket and the Send to session guess use it | `claude --version` |
 | WhatsApp (optional) | a [Periskope](https://periskope.app) account and its API key | your Periskope dashboard |
@@ -128,7 +128,7 @@ Inbox: 2 waiting on you:
 
 Install into a copy of examples/herdr-home (a made-up Herdr home with the Ormus look):
   mods/desk-chats/  5 files
-  mods/desk-chrome/  8 files
+  mods/desk-chrome/  12 files
   mods/desk-home/  9 files
   mods/desk-needs/  3 files
   mods/desk-pane/  2 files
@@ -136,6 +136,7 @@ Install into a copy of examples/herdr-home (a made-up Herdr home with the Ormus 
   layouts/desk.svg
   themes/desk-sol.json
   tiles.js in desk-chats and desk-needs: copied from your mods/ormus-needs (your space tiles)
+  search button: the Ormus look's picker (mods/ormus-picker)
 keys.json: ctrl-shift-i → desk-needs.needs
   layout:desk ctrl-shift-g is already "layout.switch:main": left as it is
 
@@ -164,7 +165,7 @@ The demo home is back as it was: yes
 - Send and go types into an agent session only when you press it, marked as outside material with "do not reply to anyone unless I say so". Read `mods/desk-home/route.py` before you trust a tool that types for you.
 - The History keeps each message 90 days, at most 12,000, in `~/.local/state/herdr-desk/history.json` (mode 600). `undo` does not delete that folder: delete it yourself if you want it gone.
 - Installing again replaces the five `desk-*` mod folders, the layout and the theme with fresh copies, and `undo` removes them. Keep your own edits to them elsewhere. `install` stops, writing nothing, when one of those names exists and this tool did not make it.
-- The space tiles come from the Ormus look: run this `install` again after you change that look's spaces config, so the chat list gets the new tiles.
+- With the Ormus look installed, the space tiles come from it: run this `install` again after you change that look's spaces config, so the chat list gets the new tiles. Without it, `install` points the search button at Herdr's own picker and the chat list uses accent tiles.
 
 ## Keys
 

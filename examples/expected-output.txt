@@ -37,7 +37,7 @@ Inbox: 2 waiting on you:
 
 Install into a copy of examples/herdr-home (a made-up Herdr home with the Ormus look):
   mods/desk-chats/  5 files
-  mods/desk-chrome/  8 files
+  mods/desk-chrome/  12 files
   mods/desk-home/  9 files
   mods/desk-needs/  3 files
   mods/desk-pane/  2 files
@@ -45,6 +45,7 @@ Install into a copy of examples/herdr-home (a made-up Herdr home with the Ormus 
   layouts/desk.svg
   themes/desk-sol.json
   tiles.js in desk-chats and desk-needs: copied from your mods/ormus-needs (your space tiles)
+  search button: the Ormus look's picker (mods/ormus-picker)
 keys.json: ctrl-shift-i → desk-needs.needs
   layout:desk ctrl-shift-g is already "layout.switch:main": left as it is
 

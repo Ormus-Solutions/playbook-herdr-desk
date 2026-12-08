@@ -95,6 +95,30 @@ class Install(Home):
         self.assertEqual((self.home / "mods" / "desk-chats" / "tiles.js").read_bytes(),
                          (REPO / "mods" / "desk-chats" / "tiles.js").read_bytes())
 
+    def test_search_opens_the_ormus_picker_when_the_look_is_there(self):
+        lines = hd.install(self.cfg, self.home)
+        main = (self.home / "mods" / "desk-chrome" / "main.js").read_bytes()
+        self.assertIn(hd.OPEN_LOOK_PICKER, main)
+        self.assertIn("  search button: the Ormus look's picker (mods/ormus-picker)", lines)
+
+    def test_works_without_the_ormus_look(self):
+        for m in ("ormus-chrome", "ormus-picker", "ormus-spaces", "ormus-needs"):
+            shutil.rmtree(self.home / "mods" / m, ignore_errors=True)
+        self.before = snapshot(self.home)
+        lines = hd.install(self.cfg, self.home)
+        chrome = self.home / "mods" / "desk-chrome"
+        main = (chrome / "main.js").read_bytes()
+        self.assertNotIn(hd.OPEN_LOOK_PICKER, main)
+        self.assertEqual(main.count(hd.OPEN_HERDR_PICKER), 1)
+        self.assertIn("  search button: Herdr's own picker (no mods/ormus-picker in the home)", lines)
+        # the layout's fonts travel with the header mod, so the look is not needed for them
+        for font in ("Inter.ttf", "CormorantGaramond.ttf"):
+            self.assertTrue((chrome / "fonts" / font).is_file(), font)
+        self.assertEqual((self.home / "mods" / "desk-chats" / "tiles.js").read_bytes(),
+                         (REPO / "mods" / "desk-chats" / "tiles.js").read_bytes())
+        hd.undo(self.home)
+        self.assertEqual(snapshot(self.home), self.before)
+
     def test_brand_name_and_mark_from_the_config(self):
         (self.root / "logo.png").write_bytes(b"\x89PNG made up")
         self.config(brand={"name": "Ana's \"desk\"", "mark": "logo.png"})
@@ -131,11 +155,6 @@ class Refusals(Home):
             fn(*args)
         self.assertIn(says, str(e.exception))
         self.assertEqual(snapshot(self.home), self.before)  # nothing was written
-
-    def test_without_the_ormus_look(self):
-        shutil.rmtree(self.home / "mods" / "ormus-picker")
-        self.before = snapshot(self.home)
-        self.stops(hd.install, self.cfg, self.home, says="install playbook-herdr-ormus-look first")
 
     def test_a_desk_folder_this_tool_did_not_make(self):
         (self.home / "mods" / "desk-home").mkdir()

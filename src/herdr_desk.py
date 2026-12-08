@@ -9,8 +9,8 @@
 
 The Herdr home is --home, else $HERDR_APP_HOME, else ~/.config/herdr-app. The config is --config, else
 $HERDR_DESK_CONFIG, else ~/.config/herdr-desk/desk.json; the Desk's own scripts read it from that same place
-when they run, so keep it there. It needs the Ormus look (playbook-herdr-ormus-look) installed first: the desk
-layout uses its picker, its fonts and its space logos.
+when they run, so keep it there. It works on Herdr alone. When the Ormus look (playbook-herdr-ormus-look) is
+installed too, the search button opens its picker and the chat list takes its space tiles.
 
 install writes only layouts/desk.json, layouts/desk.svg, themes/desk-sol.json, the five mods/desk-* folders and
 a manifest (.herdr-desk.json). With --keys it also adds two keys to keys.json, only where you have not bound
@@ -34,9 +34,11 @@ MODS = ("desk-chats", "desk-chrome", "desk-home", "desk-needs", "desk-pane")
 FILES = ("layouts/desk.json", "layouts/desk.svg", "themes/desk-sol.json")
 MANIFEST = ".herdr-desk.json"
 BACKUP = ".bak-pre-desk"
-# The Ormus look's mods the desk layout uses: the picker (search button), the fonts (chrome), the space logos
-# (spaces) and the tiles built from your spaces config (needs).
-LOOK = ("ormus-chrome", "ormus-picker", "ormus-spaces", "ormus-needs")
+# The Ormus look is optional. When it is installed, the search button opens its picker and the chat list takes
+# the tiles built from its spaces config; else Herdr's own picker and the repo's accent tiles.
+LOOK_PICKER = "ormus-picker"
+OPEN_LOOK_PICKER = b'run("mod.open", { name: "ormus-picker" })'
+OPEN_HERDR_PICKER = b'run("mod.open", { name: "picker" })'
 KEYS = {"layout:desk": {"ctrl-shift-i": "desk-needs.needs", "ctrl-shift-g": "desk-needs.overview"}}
 SKIP_NAMES = {"__pycache__", "jsconfig.json", ".DS_Store"}
 MARK_TYPES = {".svg", ".png"}
@@ -221,10 +223,6 @@ def plan(cfg: dict, cfg_folder: Path, home: Path) -> tuple[dict[str, bytes], lis
     """{path in the home: bytes} that install writes, and notes about where parts came from."""
     if not home.is_dir():
         raise Stop(f"no Herdr home at {shown(home)}: start the desktop app once, or pass --home")
-    missing = [m for m in LOOK if not (home / "mods" / m / "mod.json").is_file()]
-    if missing:
-        raise Stop(f"the Ormus look is not installed in {shown(home)} (no {', '.join('mods/' + m for m in missing)}): "
-                   "install playbook-herdr-ormus-look first")
     files: dict[str, bytes] = {}
     for mod in MODS:
         files.update(mod_files(mod))
@@ -247,6 +245,14 @@ def plan(cfg: dict, cfg_folder: Path, home: Path) -> tuple[dict[str, bytes], lis
         notes.append("tiles.js in desk-chats and desk-needs: copied from your mods/ormus-needs (your space tiles)")
     else:
         notes.append("tiles.js: the repo's own (no mods/ormus-needs/tiles.js in the home: accent tiles only)")
+    chrome = "mods/desk-chrome/main.js"
+    if (home / "mods" / LOOK_PICKER / "mod.json").is_file():
+        notes.append("search button: the Ormus look's picker (mods/ormus-picker)")
+    else:
+        if files[chrome].count(OPEN_LOOK_PICKER) != 1:
+            raise Stop(f"{chrome} in this repo no longer opens the picker the way install expects: fix OPEN_LOOK_PICKER")
+        files[chrome] = files[chrome].replace(OPEN_LOOK_PICKER, OPEN_HERDR_PICKER)
+        notes.append("search button: Herdr's own picker (no mods/ormus-picker in the home)")
     return files, notes
 
 

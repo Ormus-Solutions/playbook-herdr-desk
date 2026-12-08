@@ -31,7 +31,7 @@ from one command to the next.
 | git | `git --version` | a version line | install git |
 | The Herdr desktop app's command line | `command -v herdr-app` | a path | install the desktop app with the install script from herdr.dev. The terminal app `herdr` has no mods, so the Desk cannot work with it |
 | herdr-core | `command -v hc` | a path | it comes with the app; without it the Desk cannot see sessions |
-| The Ormus look in the Herdr home | `test -f "${HERDR_APP_HOME:-$HOME/.config/herdr-app}/mods/ormus-picker/mod.json" && echo ok` | `ok` | follow playbook-herdr-ormus-look first: the desk layout uses its picker, fonts and space tiles |
+| The Ormus look (optional) | `test -f "${HERDR_APP_HOME:-$HOME/.config/herdr-app}/mods/ormus-picker/mod.json" && echo ok` | `ok`, or nothing | nothing to do: without it the search button opens Herdr's own picker and the chat list uses accent tiles. With it (playbook-herdr-ormus-look, installed first), search opens its picker and the chat list gets the person's space tiles |
 | Claude Code | `claude --version` | a version line | install Claude Code and sign in; without it Draft ticket and the Send to session guess fail, and the rest works |
 | A Linear personal API key per workspace | ask the person | they have one, or make one in Linear: Settings, Security & access, Personal API keys | the tape stays empty for a workspace without a key |
 | node (optional) | `node --version` | a version line | nothing to do: the JavaScript tests are skipped without it |

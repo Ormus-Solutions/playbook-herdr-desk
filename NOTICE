@@ -41,6 +41,13 @@ The icons in mods/desk-chrome/*.svg (except mark.svg) are Lucide icons
 (https://lucide.dev, ISC license; parts from Feather, MIT license, Copyright (c)
 2013-2022 Cole Bemis). Both license texts are in LICENSE-LUCIDE.txt.
 
+Fonts
+-----
+mods/desk-chrome/fonts/ holds Inter and Cormorant Garamond, copied unchanged
+from the Ormus look's mods/ormus-chrome/fonts. They are under the SIL Open Font
+License 1.1; each license text (Inter-OFL.txt, CormorantGaramond-OFL.txt) sits
+next to its font.
+
 Everything else (mods/desk-home, mods/desk-chats except as above, the installer
 in src/, the tests and examples) is written for this repo and uses only the mod
 API of Herdr.
