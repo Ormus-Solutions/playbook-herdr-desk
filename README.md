@@ -46,7 +46,7 @@ People who run several agents in the Herdr desktop app, track their work in Line
 
 ### Which systems it works on
 
-- **Linux: this is what is verified.** The tests, the demo and an install into a throwaway copy of a Herdr home pass on Linux x86_64, and `herdr-app check` (Herdr 0.1.20) passes on each of the five mods there. The Desk itself has run daily in the author's own Herdr window; the copy in this repo differs from that one only in reading its settings from a config file, and that copy was not run in a live window before it was packaged.
+- **Linux: this is what is verified.** The tests, the demo and an install into a throwaway copy of a Herdr home pass on Linux x86_64. In a live Herdr 0.1.21 window, without the Ormus look, all five mods pass `herdr-app check`, the desk layout draws and the Desk tab shows, with no errors. A fresh agent that had never seen the setup followed PLAYBOOK.md from the Quick start prompt alone to "Done when", in a throwaway Herdr home. The Desk itself has run daily in the author's own Herdr window; the copy in this repo differs from that one only in reading its settings from a config file.
 - **macOS: not tested.** The installer is plain Python. A Teams chat opens with `setsid`, which macOS does not have: leave `microsoft.open_with` out there, and the chat opens in the browser.
 - **Windows: not tested, not claimed.**
 

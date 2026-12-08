@@ -67,10 +67,14 @@ Expected: `Desk config ~/.config/herdr-desk/desk.json:`
 
 ### 3. Put the person's workspaces and sources in the config
 
-Ask the person for each Linear workspace: a short name (lowercase, like
-`acme`), the label to show, the team key a new ticket goes to, a sentence
-about what the workspace is (Claude reads it when it drafts a ticket), the
-mail domains that belong to it, and words that mark its group chats. Then ask
+Ask the person what their own messages should be called (`name`), and the
+e-mail of their Claude login (`owner_email`, for the usage line). Then, for
+each Linear workspace: a short name (lowercase, like `acme`), the label to
+show, the team key a new ticket goes to, a sentence about what the workspace
+is (Claude reads it when it drafts a ticket), the mail domains that belong to
+it, and words that mark its group chats. Only the short name is needed: a
+workspace without `about`, `domains` or `words` still works, and gets only
+the mail and chats no other rule places when it is the default. Then ask
 which sources they want: Gmail, WhatsApp (Periskope), Outlook and Teams
 (ms365). Remove the made-up workspaces and every source they do not want:
 a source the config does not name is never read.
@@ -94,14 +98,16 @@ Expected: one line per workspace the person named, and one line per source, each
 
 Ask the person to save each workspace's key in the file its `linear_key`
 names (by default `~/.config/herdr-desk/linear/<workspace>`), one line, and
-make it private. Do not read the key or show it.
+make it private. Do not read the key or show it. No key yet? Go on: that
+workspace's tickets stay off the tape until its file is there, and the Desk
+says so. Count each such workspace in the Verify below.
 
 ```bash
-chmod 600 ~/.config/herdr-desk/linear/*
+chmod 600 ~/.config/herdr-desk/linear/* 2>/dev/null || true
 ```
 
 Verify: `python3 src/herdr_desk.py preview | grep ', key ' | grep -c 'no file yet'`
-Expected: `0` (each workspace's key line says `found`)
+Expected: `0` (each workspace's key line says `found`), or the number of workspaces the person has no key for yet
 
 ### 5. Check it fits, writing nothing
 
@@ -139,7 +145,7 @@ for m in desk-chats desk-chrome desk-home desk-needs desk-pane; do herdr-app che
 ```
 
 Verify: the loop above
-Expected: `check passed: ...` five times. If one fails, stop and report its message: do not switch the layout
+Expected: `check passed: ...` five times. desk-needs may also print a `WARN ... a reload stranded script tasks` line: that is Herdr noting work the check does not wait for, not a failure. If one fails, stop and report its message: do not switch the layout
 
 ### 8. Switch the window to the desk layout
 
@@ -151,7 +157,7 @@ herdr-app do layout.switch '{"name":"desk"}'
 ```
 
 Verify: `herdr-app status`
-Expected: the app answers with no error; then ask the person whether the sidebar shows the header with their brand, Needs you, and the chat list
+Expected: `"layout": "desk"`, and no error in `errors` that was not there before the switch; then ask the person whether the sidebar shows the header with their brand, Needs you, and the chat list. The Desk reads every 3 minutes: right after a config change it may show the reading before it, until its next read or a press on Refresh
 
 ### 9. Make the Home space with the Desk in it
 
@@ -191,7 +197,8 @@ Expected: `1`; then ask the person whether the Desk shows the tape and the inbox
 - `python3 src/herdr_desk.py check` prints `check: the Desk fits ...`.
 - `herdr-app check` passes for each of the five `desk-*` mods.
 - The person sees the desk layout, and the Home space shows the Desk with
-  their open tickets on the tape, and no source in red that they chose to use.
+  their open tickets on the tape (a workspace still without a key says
+  "needs your Linear key" instead), and no source in red that they chose to use.
 
 ## Undo
 
