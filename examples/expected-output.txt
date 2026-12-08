@@ -50,7 +50,7 @@ keys.json: ctrl-shift-i → desk-needs.needs
   layout:desk ctrl-shift-g is already "layout.switch:main": left as it is
 
 Next, in the app (the tool never switches it):
-  for m in desk-chats desk-chrome desk-home desk-needs desk-pane; do herdr-app check ~/.config/herdr-app/mods/$m; done
+  for m in desk-chats desk-chrome desk-home desk-needs desk-pane; do herdr-app check "${HERDR_APP_HOME:-$HOME/.config/herdr-app}/mods/$m"; done
   herdr-app do layout.switch '{"name":"desk"}'
 
 Undo:

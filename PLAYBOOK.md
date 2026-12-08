@@ -77,7 +77,9 @@ workspace without `about`, `domains` or `words` still works, and gets only
 the mail and chats no other rule places when it is the default. Then ask
 which sources they want: Gmail, WhatsApp (Periskope), Outlook and Teams
 (ms365). Remove the made-up workspaces and every source they do not want:
-a source the config does not name is never read.
+a source the config does not name is never read. Ask whether they want their
+own name and mark in the header (`brand`); the default is fine. Keep `hide`
+as `[]`, and set `default_workspace` to their main workspace or leave it out.
 
 | Key | What it holds |
 |---|---|
@@ -157,7 +159,7 @@ herdr-app do layout.switch '{"name":"desk"}'
 ```
 
 Verify: `herdr-app status`
-Expected: `"layout": "desk"`, and no error in `errors` that was not there before the switch; then ask the person whether the sidebar shows the header with their brand, Needs you, and the chat list. The Desk reads every 3 minutes: right after a config change it may show the reading before it, until its next read or a press on Refresh
+Expected: `"layout": "desk"`, and no error in `errors` that was not there before the switch; then ask the person whether the sidebar shows the header with their brand, Needs you, and the chat list (or take `herdr-app shot /tmp/desk.png` and look). The Desk reads every 3 minutes: right after a config change it may show the reading before it, until its next read or a press on Refresh
 
 ### 9. Make the Home space with the Desk in it
 
@@ -172,8 +174,8 @@ herdr-app do tab.new '{"name":"Desk","mod":"desk-home"}'
 
 The new space starts with a terminal tab; the person can close it.
 
-Verify: `herdr-app ls | python3 -c 'import json, sys; print([s["name"] for s in json.load(sys.stdin)["spaces"]].count("Home"))'`
-Expected: `1`; then ask the person whether the Desk shows the tape and the inbox (the first read of every source takes up to a minute)
+Verify: `herdr-app ls | python3 -c 'import json, sys; print(sum(t["name"] == "Desk" for s in json.load(sys.stdin)["spaces"] if s["name"] == "Home" for t in s["tabs"]))'`
+Expected: `1`; then ask the person whether the Desk shows the tape and the inbox (the first read of every source takes up to a minute). A workspace with no key yet shows as "needs your Linear key" on the tape and counts in the red "sources need you" line. The usage line says "Claude: not shown" when `owner_email` is not the login Claude Code is signed in with.
 
 ## Adapt it
 
@@ -193,7 +195,7 @@ Expected: `1`; then ask the person whether the Desk shows the tape and the inbox
 
 ## Done when
 
-- `./check.sh` prints `check: ok`.
+- `./check.sh` prints `check: ok`. Its warnings about a missing deny-list or gitleaks are for whoever packages a playbook, not for you.
 - `python3 src/herdr_desk.py check` prints `check: the Desk fits ...`.
 - `herdr-app check` passes for each of the five `desk-*` mods.
 - The person sees the desk layout, and the Home space shows the Desk with
@@ -213,6 +215,9 @@ Expected: `1`; then ask the person whether the Desk shows the tape and the inbox
 4. Delete `~/.config/herdr-desk` (the config and the keys) and
    `~/.local/state/herdr-desk` (done marks, links, caches and the History) if
    the person no longer wants them.
+5. Herdr keeps a folder for each mod it ran in the home's `data/`
+   (`data/desk-chats` and the others). Undo leaves them, as Herdr does for any
+   mod; delete them if the person wants no trace.
 
 ## Safety
 

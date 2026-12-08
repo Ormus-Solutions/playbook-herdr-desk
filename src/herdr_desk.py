@@ -426,7 +426,7 @@ def undo(home: Path) -> list[str]:
 
 NEXT = [
     "Next, in the app (the tool never switches it):",
-    "  for m in desk-chats desk-chrome desk-home desk-needs desk-pane; do herdr-app check ~/.config/herdr-app/mods/$m; done",
+    "  for m in desk-chats desk-chrome desk-home desk-needs desk-pane; do herdr-app check \"${HERDR_APP_HOME:-$HOME/.config/herdr-app}/mods/$m\"; done",
     "  herdr-app do layout.switch '{\"name\":\"desk\"}'",
 ]
 
