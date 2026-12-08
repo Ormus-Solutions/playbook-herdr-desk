@@ -1,0 +1,8 @@
+{
+  "place": "none",
+  "title": "Pane header (Ormus)",
+  "cloned_from": {
+    "name": "ormus-pane",
+    "version": "0.1.17"
+  }
+}

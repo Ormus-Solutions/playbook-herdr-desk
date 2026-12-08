@@ -1,0 +1,41 @@
+{
+  "name": "Robin",
+  "brand": { "name": "Desk", "mark": "mark.svg" },
+  "workspaces": {
+    "acme": {
+      "label": "Acme",
+      "about": "Acme, my own company; personal work goes here too",
+      "team": "ACM",
+      "linear_key": "~/.config/herdr-desk/linear/acme",
+      "domains": ["acme.example"],
+      "words": ["acme"]
+    },
+    "globex": {
+      "label": "Globex",
+      "about": "Globex, a client I work for; its Linear is shared with its team",
+      "team": "GLX",
+      "linear_key": "~/.config/herdr-desk/linear/globex",
+      "domains": ["globex.example"],
+      "words": ["globex"]
+    },
+    "initech": {
+      "label": "Initech",
+      "about": "Initech, a side business",
+      "linear_key": "~/.config/herdr-desk/linear/initech",
+      "domains": ["initech.example"],
+      "words": ["initech"]
+    }
+  },
+  "default_workspace": "acme",
+  "gmail": { "tokens": "~/.config/herdr-desk/google" },
+  "whatsapp": { "mcp_config": "~/.claude/mcp.json", "server": "periskope-whatsapp" },
+  "microsoft": {
+    "mcp_config": "~/.claude.json",
+    "server": "ms365",
+    "workspace": "globex",
+    "label": "Globex",
+    "open_with": "~/.local/bin/teams-globex"
+  },
+  "hide": [],
+  "owner_email": "robin@acme.example"
+}

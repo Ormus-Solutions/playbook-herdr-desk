@@ -1,0 +1,50 @@
+playbook-herdr-desk
+Copyright (c) 2026 Ormus (Ormus Solutions). MIT license (LICENSE).
+
+This repo builds on two other works. What is derived, and the changes made to it:
+
+From the Herdr desktop app (https://herdr.dev), Apache License 2.0
+-----------------------------------------------------------------
+The full text is in LICENSE-APACHE-2.0.txt. Herdr's own license file carries no
+copyright line that names a holder, so none is named here: the work is Herdr's,
+https://herdr.dev. The derived parts keep that license; the Apache License also
+applies to the changes made to them here.
+
+1. layouts/desk.json is the Ormus look's `ormus` layout (itself a clone of Herdr's
+   `main` layout), cloned with Herdr's mod.clone. Changes: the theme desk-sol, the
+   chat list as the sidebar, the Desk's own header, Needs you and pane header mods.
+2. mods/desk-chrome/main.js is the Ormus look's `ormus-chrome` (a clone of Herdr's
+   `workspace-chrome` mod). Changes: the brand reads its name and mark from
+   mods/desk-chrome/brand.js, which install writes from your config.
+3. mods/desk-pane/main.js is the Ormus look's `ormus-pane` as installed (Herdr's
+   `pane` mod with the Ormus look's anchored edits). Changes: it also shows a
+   pane's own name (pane.rename), so a panel such as the Desk reads its name.
+4. themes/desk-sol.json follows Herdr's theme format and carries its color names;
+   the colors (warm paper, brown ink) come from a "Sol" terminal color theme
+   the author uses.
+
+From the Ormus look (playbook-herdr-ormus-look), MIT license, Ormus (Ormus Solutions)
+-----------------------------------------------------------------------------------
+5. mods/desk-needs/main.js is a clone of `ormus-needs` without its Sidebar row.
+   Its Needs you view and Overview borrow ideas from Flockbook
+   (https://github.com/minchenlee/flockbook, MIT license); the code is the Ormus
+   look's.
+6. mods/desk-chats/tiles.js and mods/desk-needs/tiles.js are the Ormus look's
+   generated tiles.js with an empty spaces table; install replaces them with the
+   one the Ormus look built from your own spaces config.
+7. mods/desk-chats/logic.js copies three functions of `ormus-needs` (screenTail,
+   unboxed, parseMenu), trimmed.
+
+Icons
+-----
+The icons in mods/desk-chrome/*.svg (except mark.svg) are Lucide icons
+(https://lucide.dev, ISC license; parts from Feather, MIT license, Copyright (c)
+2013-2022 Cole Bemis). Both license texts are in LICENSE-LUCIDE.txt.
+
+Everything else (mods/desk-home, mods/desk-chats except as above, the installer
+in src/, the tests and examples) is written for this repo and uses only the mod
+API of Herdr.
+
+Herdr is a trademark of its owners; this repo is not made by or endorsed by them.
+Linear, WhatsApp, Periskope, Gmail, Outlook, Teams and Claude are trademarks of
+their owners; this repo is not made by or endorsed by them.

@@ -1,0 +1,51 @@
+{
+  "about": "One made-up day for examples/run.sh: Linear issues, sessions, WhatsApp chats and Outlook mail, in the shapes the sources answer in. Every name, address and ticket is invented.",
+  "now": "2026-03-04T16:00:00+00:00",
+  "linear": {
+    "acme": [
+      {"identifier": "ACM-7", "title": "feat(site): pricing page copy", "url": "https://linear.app/acme/issue/ACM-7", "priority": 3,
+       "updatedAt": "2026-03-02T10:00:00Z", "state": {"name": "In Review", "type": "started"}, "team": {"key": "ACM"},
+       "comments": {"nodes": [{"createdAt": "2026-03-02T10:00:00Z", "body": "**Waiting** on the [new screenshots](https://example.com/s)"}]}},
+      {"identifier": "ACM-9", "title": "Renew the domain", "url": "https://linear.app/acme/issue/ACM-9", "priority": 0,
+       "updatedAt": "2026-02-20T09:00:00Z", "state": {"name": "Todo", "type": "unstarted"}, "team": {"key": "ACM"},
+       "comments": {"nodes": []}}
+    ],
+    "globex": [
+      {"identifier": "GLX-12", "title": "fix(web): export button does nothing", "url": "https://linear.app/globex/issue/GLX-12", "priority": 1,
+       "updatedAt": "2026-03-04T15:10:00Z", "state": {"name": "In Progress", "type": "started"}, "team": {"key": "GLX"},
+       "comments": {"nodes": [{"createdAt": "2026-03-04T15:10:00Z", "body": "> Found it: the click handler is never bound."}]}},
+      {"identifier": "GLX-15", "title": "Weekly report for the API team", "url": "https://linear.app/globex/issue/GLX-15", "priority": 2,
+       "updatedAt": "2026-02-27T12:00:00Z", "state": {"name": "Backlog", "type": "backlog"}, "team": {"key": "GLX"},
+       "comments": {"nodes": []}}
+    ]
+  },
+  "sessions": {
+    "t3": {"name": "web · fix-export", "tickets": ["GLX-12"]},
+    "t5": {"name": "docs · notes", "tickets": []}
+  },
+  "whatsapp": [
+    {"chat_id": "ana-ruiz", "chat_type": "user", "chat_name": "Ana Ruiz",
+     "latest_message": {"from_me": false, "message_type": "chat", "timestamp": "2026-03-04T14:20:00+00:00", "body": "Can you send the March invoice?"}},
+    {"chat_id": "ben-ito", "chat_type": "user", "chat_name": "Ben Ito",
+     "latest_message": {"from_me": true, "message_type": "chat", "timestamp": "2026-03-04T11:00:00+00:00", "body": "Done, thanks"}},
+    {"chat_id": "old-friend", "chat_type": "user", "chat_name": "Old friend",
+     "latest_message": {"from_me": false, "message_type": "chat", "timestamp": "2026-01-02T08:00:00+00:00", "body": "Happy new year"}}
+  ],
+  "outlook": {
+    "me": "robin@globex.example",
+    "inbox": [
+      {"id": "m1", "conversationId": "c1", "subject": "GLX-12 still broken on Safari?", "receivedDateTime": "2026-03-04T13:05:00Z",
+       "from": {"emailAddress": {"name": "Dana Lee", "address": "dana@globex.example"}}, "bodyPreview": "The export button still does nothing for me.",
+       "inferenceClassification": "focused", "webLink": "https://outlook.example.com/c1"},
+      {"id": "m2", "conversationId": "c2", "subject": "Your weekly digest", "receivedDateTime": "2026-03-04T07:00:00Z",
+       "from": {"emailAddress": {"name": "Digest", "address": "no-reply@news.example"}}, "bodyPreview": "Top stories",
+       "inferenceClassification": "focused", "webLink": "https://outlook.example.com/c2"},
+      {"id": "m3", "conversationId": "c3", "subject": "Lunch Friday", "receivedDateTime": "2026-03-03T09:00:00Z",
+       "from": {"emailAddress": {"name": "Sid Park", "address": "sid@globex.example"}}, "bodyPreview": "Are you in?",
+       "inferenceClassification": "focused", "webLink": "https://outlook.example.com/c3"}
+    ],
+    "sent": [
+      {"conversationId": "c3", "sentDateTime": "2026-03-03T09:30:00Z"}
+    ]
+  }
+}

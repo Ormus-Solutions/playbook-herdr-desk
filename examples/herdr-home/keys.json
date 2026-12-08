@@ -1,0 +1,9 @@
+{
+  "global": {
+    "ctrl-shift-k": "mod.open:ormus-picker",
+    "ctrl-shift-t": "tab.new"
+  },
+  "layout:desk": {
+    "ctrl-shift-g": "layout.switch:main"
+  }
+}

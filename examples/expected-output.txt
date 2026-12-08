@@ -1,0 +1,65 @@
+Desk config examples/desk.json:
+
+  Your messages are called: Robin
+  Brand in the header: Desk, mark mark.svg
+  Workspaces (new mail and chats go to acme unless the rules below say otherwise):
+    acme     Acme, team ACM, key ~/.config/herdr-desk/linear/acme (found)
+             takes: acme.example, "acme" in a group name
+    globex   Globex, team GLX, key ~/.config/herdr-desk/linear/globex (no file yet)
+             takes: globex.example, "globex" in a group name
+    initech  Initech, team (its first), key ~/.config/herdr-desk/linear/initech (no file yet)
+             takes: initech.example, "initech" in a group name
+  Sources:
+    Gmail            sign-ins in ~/.config/herdr-desk/google: 0
+    WhatsApp         Periskope, from server periskope-whatsapp in ~/.claude/mcp.json (no file yet)
+    Outlook + Teams  ms365, server ms365 in ~/.claude.json; shown as Globex in globex
+                     a Teams chat opens with ~/.local/bin/teams-globex
+  Kept out for good: 0 chats or senders
+
+The Desk on one made-up day (examples/data/day.json, read by mods/desk-home/desk.py):
+
+Tape: 4 open tickets, in the order desk.py gives (the panel groups them as Working now,
+Half done and Rest):
+  GLX-12  Globex   In Progress  fix(web): export button does nothing · Found it: the click handler is never bound.
+          session: web · fix-export
+          message: Dana Lee on Outlook
+  ACM-7   Acme     In Review    feat(site): pricing page copy · Waiting on the new screenshots
+  ACM-9   Acme     Todo         Renew the domain
+  GLX-15  Globex   Backlog      Weekly report for the API team
+
+Inbox: 2 waiting on you:
+  WhatsApp  Ana Ruiz   Acme     Can you send the March invoice?
+  Outlook   Dana Lee   Globex   GLX-12 still broken on Safari?: The export button still does nothing for me.
+  Answered (your reply is newer): Sid Park (Lunch Friday)
+  Not in the inbox, your message is the last one: Ben Ito
+  Not in the inbox, older than 14 days: Old friend
+  Not in the inbox, a robot sent it: Digest
+
+Install into a copy of examples/herdr-home (a made-up Herdr home with the Ormus look):
+  mods/desk-chats/  5 files
+  mods/desk-chrome/  8 files
+  mods/desk-home/  9 files
+  mods/desk-needs/  3 files
+  mods/desk-pane/  2 files
+  layouts/desk.json
+  layouts/desk.svg
+  themes/desk-sol.json
+  tiles.js in desk-chats and desk-needs: copied from your mods/ormus-needs (your space tiles)
+keys.json: ctrl-shift-i → desk-needs.needs
+  layout:desk ctrl-shift-g is already "layout.switch:main": left as it is
+
+Next, in the app (the tool never switches it):
+  for m in desk-chats desk-chrome desk-home desk-needs desk-pane; do herdr-app check ~/.config/herdr-app/mods/$m; done
+  herdr-app do layout.switch '{"name":"desk"}'
+
+Undo:
+  keys.json: the keys install added were taken out; your other keys stay
+  layouts/desk.json removed
+  layouts/desk.svg removed
+  mods/desk-chats removed
+  mods/desk-chrome removed
+  mods/desk-home removed
+  mods/desk-needs removed
+  mods/desk-pane removed
+  themes/desk-sol.json removed
+The demo home is back as it was: yes
