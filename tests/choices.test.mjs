@@ -7,7 +7,7 @@ import {
 const AGENTS = [
   { address: "t4", pane: "p1", pane_name: null, title: "Orders speed", tab_name: "Build", space_name: "Orders", status: "idle", seq: 5 },
   { address: "t7", pane: "p2", pane_name: "CRM desk", title: "claude", tab_name: "Dana's CRM", space_name: "CRM", status: "working", seq: 9 },
-  { address: "t1p", pane: "p3", pane_name: null, title: "", tab_name: "System", space_name: "App Redesign", status: "done", seq: 1 },
+  { address: "t1p", pane: "p3", pane_name: null, title: "", tab_name: "System", space_name: "Site Refresh", status: "done", seq: 1 },
   { address: "t9", pane: "", title: "sub-agent", status: "working", seq: 20 },
 ];
 const LINKS = { "GLX-1201": { sessions: ["t4"], messages: [] }, "GLX-1199": { sessions: ["t1p", "t4"], messages: ["m1"] } };
@@ -17,7 +17,7 @@ test("sessionList: agents with a pane, named, with the tickets they work on", ()
   assert.deepEqual(s.map((x) => [x.address, x.name, x.space, x.tab, x.tickets]), [
     ["t4", "Orders speed", "Orders", "Build", ["GLX-1199", "GLX-1201"]],
     ["t7", "CRM desk", "CRM", "Dana's CRM", []],
-    ["t1p", "System", "App Redesign", "System", ["GLX-1199"]],
+    ["t1p", "System", "Site Refresh", "System", ["GLX-1199"]],
   ]);
   assert.deepEqual(sessionList(null, null), []);
 });
@@ -112,7 +112,7 @@ test("searchSessions: every word, any order, over name, workspace, tab, tickets 
   assert.deepEqual(ids("glx-1301"), ["herdr:w1D:p1F"]);
   assert.deepEqual(ids("TERMINAL pto"), ["herdr:w23:p1"]);
   assert.deepEqual(ids("crm"), ["t7"]);
-  assert.deepEqual(ids("app redesign"), ["t1p"]);
+  assert.deepEqual(ids("site refresh"), ["t1p"]);
   assert.deepEqual(ids("nothing-like-this"), []);
   assert.deepEqual(searchSessions(undefined, "x"), []);
 });
