@@ -21,6 +21,7 @@ import { exec, theme, appHome, checking, props, agents, run, openOverlay, closeO
 import { sessionList, terminalList, linkedSessions, orderChoices, firstPick, sendBlock, sendError, fallbackText, searchSessions } from "./choices.js";
 import { searchHistory, stateLabel } from "./history.js";
 import { plainTitle, statusLine, tapeGroups } from "./tape.js";
+import { usageLoop } from "./usage-loop.js";
 
 const SWEEP_MS = 3 * 60 * 1000; // the Desk reads every source this often
 const USAGE_MS = 5 * 60 * 1000;
@@ -102,6 +103,10 @@ export default class Desk extends View {
     if (this.view === "route") return this.initRoute(cx);
     this.desk = null;
     this.usage = null;
+    this.loadUsage = usageLoop(() => script("usage.py", []), (usage, cx) => {
+      this.usage = usage;
+      cx.notify();
+    });
     this.error = null;
     this.sweeping = false;
     this.filter = "all";
@@ -165,19 +170,6 @@ export default class Desk extends View {
       } catch (e) {
         this.historyError = String(e?.message ?? e);
       }
-      cx.notify();
-    });
-  }
-
-  loadUsage(cx) {
-    cx.spawn(async (cx) => {
-      try {
-        this.usage = await script("usage.py", []);
-      } catch {
-        this.usage = null;
-      }
-      // A sign-in Claude Code hasn't refreshed yet usually clears within a minute: look again soon.
-      if (!this.usage || this.usage.accounts.some((a) => a.error)) cx.timer.after(60000, (cx) => this.loadUsage(cx));
       cx.notify();
     });
   }

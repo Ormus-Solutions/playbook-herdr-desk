@@ -2,6 +2,12 @@
 
 Every change a reader should know about, newest first.
 
+## Unreleased
+
+- Fixed: the Desk froze the Herdr window after some hours when a usage account kept an error (a Grok login that
+  is not yours, for example). Each 5-minute read added one more retry per minute that never ended. Now one retry
+  waits at a time.
+
 ## 0.1.0 - 2026-12-08
 
 - First version: the `desk` layout, the `desk-sol` theme and five mods (the Desk, the chat list, Needs you,
