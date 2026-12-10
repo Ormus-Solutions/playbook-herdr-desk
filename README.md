@@ -129,7 +129,7 @@ Inbox: 2 waiting on you:
 Install into a copy of examples/herdr-home (a made-up Herdr home with the Ormus look):
   mods/desk-chats/  5 files
   mods/desk-chrome/  12 files
-  mods/desk-home/  9 files
+  mods/desk-home/  10 files
   mods/desk-needs/  3 files
   mods/desk-pane/  2 files
   layouts/desk.json
@@ -184,7 +184,7 @@ The chat list also takes `desk-chats.open-all` and `desk-chats.close-all`.
 |---|---|
 | `PLAYBOOK.md` | the steps, for an agent or a person |
 | `src/herdr_desk.py` | the installer: `preview`, `check`, `install`, `undo`, `--demo` |
-| `mods/desk-home/` | the Desk: `main.js` (the panel), `desk.py` (reads the sources, makes tickets), `draft.py` (Draft ticket), `route.py` (Send to session), `usage.py` (the usage line), `tape.js`, `history.js`, `choices.js` |
+| `mods/desk-home/` | the Desk: `main.js` (the panel), `desk.py` (reads the sources, makes tickets), `draft.py` (Draft ticket), `route.py` (Send to session), `usage.py` (the usage line), `usage-loop.js` (when it is read), `tape.js`, `history.js`, `choices.js` |
 | `mods/desk-chats/` | the chat list sidebar |
 | `mods/desk-needs/`, `mods/desk-chrome/`, `mods/desk-pane/` | Needs you and Overview, the header, the pane header |
 | `layouts/desk.json`, `layouts/desk.svg` | the layout and its picture |

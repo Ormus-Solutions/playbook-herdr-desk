@@ -38,7 +38,7 @@ Inbox: 2 waiting on you:
 Install into a copy of examples/herdr-home (a made-up Herdr home with the Ormus look):
   mods/desk-chats/  5 files
   mods/desk-chrome/  12 files
-  mods/desk-home/  9 files
+  mods/desk-home/  10 files
   mods/desk-needs/  3 files
   mods/desk-pane/  2 files
   layouts/desk.json
